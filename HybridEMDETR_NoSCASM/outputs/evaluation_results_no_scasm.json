@@ -1,0 +1,29 @@
+{
+  "model": "HybridEMDETR_NoSCASM",
+  "description": "UMFF features directly fed into Scale-Dedicated Decoder (without SCASM suppression)",
+  "overall": {
+    "AP": 0.1536,
+    "AP50": 0.4872,
+    "AP75": 0.0386,
+    "AP_s": -1.0,
+    "AP_m": -1.0,
+    "AP_l": 0.2405
+  },
+  "tertiles": {
+    "weak_plumes": {
+      "AP": 0.12,
+      "AP50": 0.3636,
+      "AP75": 0.026
+    },
+    "moderate_plumes": {
+      "AP": 0.106,
+      "AP50": 0.3313,
+      "AP75": 0.0374
+    },
+    "strong_plumes": {
+      "AP": 0.1091,
+      "AP50": 0.3632,
+      "AP75": 0.0263
+    }
+  }
+}

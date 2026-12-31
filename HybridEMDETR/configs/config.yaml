@@ -1,0 +1,60 @@
+experiment_name: "hybrid_em_detr_5050rtx"
+
+dataset:
+  num_classes: 1
+
+data:
+  coco_root: "d:/IIGDataset/IIGDataset/coco"
+  train_ann: "d:/IIGDataset/IIGDataset/coco/annotations/all_train.json"
+  test_ann: "d:/IIGDataset/IIGDataset/coco/annotations/all_test.json"
+  lcnr_cache: "d:/IIGDataset/HybridEMDETR/data/lcnr_cache.json"
+  img_size: 320
+  tau: 0.3
+  lcnr_grid_size: 5
+
+model:
+  hidden_dim: 256
+  num_queries: 100
+  num_seeded_queries: 30
+  num_decoder_layers: 4
+  num_heads: 8
+  ffn_dim: 1024
+  dropout: 0.1
+  pretrained_backbone: true
+  freeze_backbone_layers: 2
+  hex_dwsp_rank: 128
+  alpha: 1.0
+  rho_min: 0.5
+  rho_max: 0.9
+
+ablation:
+  use_hex_dwsp: true
+  use_lcnr_head: true
+  use_feature_boosting: true
+  use_adaptive_suppression: true
+  use_query_seeding: true
+  use_preaux_loss: true
+
+loss:
+  cost_class: 1.0
+  cost_bbox: 5.0
+  cost_giou: 2.0
+  loss_cls: 1.0
+  loss_bbox: 5.0
+  loss_giou: 2.0
+  loss_preaux: 1.0
+  lambda_lcnr: 0.5
+  eos_coef: 0.1
+
+train:
+  epochs: 300
+  batch_size: 16
+  grad_accum_steps: 1
+  num_workers: 4
+  lr: 0.0001
+  lr_backbone: 0.00001
+  weight_decay: 0.0001
+  warmup_epochs: 5
+  eval_interval: 10
+  checkpoint_dir: "d:/IIGDataset/HybridEMDETR/checkpoints"
+  output_dir: "d:/IIGDataset/HybridEMDETR/outputs"

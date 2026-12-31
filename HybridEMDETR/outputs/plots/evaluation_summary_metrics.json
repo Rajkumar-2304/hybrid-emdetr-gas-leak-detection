@@ -1,0 +1,80 @@
+{
+  "model_name": "Hybrid EM-DETR",
+  "architecture": "Hex-DWSP Backbone + UMFF Neck + SCASM Channel Suppression + LCNR-Guided Query Seeding",
+  "training_epochs": 300,
+  "peak_checkpoint": {
+    "epoch": 290,
+    "AP50": 47.37,
+    "AP": 15.02,
+    "AP75": 4.5
+  },
+  "converged_final_checkpoint": {
+    "epoch": 300,
+    "total_loss": 1.2107,
+    "loss_ce": 0.0037,
+    "loss_bbox": 0.0129,
+    "loss_giou": 0.1033,
+    "loss_lcnr": 0.00415,
+    "AP50": 46.93,
+    "AP": 14.79,
+    "AP75": 4.37
+  },
+  "contrast_stratification": {
+    "weak_plumes": {
+      "LCNR": "< 0.112",
+      "baseline_AP50": 1.18,
+      "hybrid_AP50": 35.28,
+      "gain": "+29.9x",
+      "hybrid_AP75": 2.99
+    },
+    "moderate_plumes": {
+      "LCNR": "0.112 - 0.263",
+      "baseline_AP50": 4.89,
+      "hybrid_AP50": 34.07,
+      "gain": "+7.0x",
+      "hybrid_AP75": 5.21
+    },
+    "strong_plumes": {
+      "LCNR": "> 0.263",
+      "baseline_AP50": 7.91,
+      "hybrid_AP50": 34.17,
+      "gain": "+4.3x",
+      "hybrid_AP75": 2.05
+    },
+    "overall_test": {
+      "images": 1077,
+      "baseline_AP50": 4.66,
+      "hybrid_AP50": 47.37,
+      "gain": "+10.2x",
+      "hybrid_AP75": 4.5
+    }
+  },
+  "scasm_channel_suppression_ablation": {
+    "with_scasm": {
+      "AP50": 47.37,
+      "AP": 15.02,
+      "AP75": 4.5,
+      "mod_AP75": 5.21,
+      "latency_ms": 47.34,
+      "fps": 21.1
+    },
+    "without_scasm": {
+      "AP50": 48.72,
+      "AP": 15.36,
+      "AP75": 3.86,
+      "mod_AP75": 3.74,
+      "latency_ms": 44.86,
+      "fps": 22.3
+    },
+    "relative_gain_AP75": "+16.6%",
+    "relative_gain_mod_AP75": "+39.3%",
+    "computational_overhead": "+2.48 ms (0 additional parameters)"
+  },
+  "generated_figures": [
+    "Qualitative_multiscene_comparison.png",
+    "training_error_and_convergence.png",
+    "physics_stratified_evaluation.png",
+    "comparative_models_benchmark.png",
+    "scasm_precision_impact.png"
+  ]
+}

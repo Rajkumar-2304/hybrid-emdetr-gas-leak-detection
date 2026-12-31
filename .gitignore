@@ -1,0 +1,59 @@
+# Model checkpoints & weights (exceed GitHub's 100 MB limit)
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+checkpoints/
+
+# Raw dataset & videos
+IIGDataset/
+*.mp4
+*.avi
+
+# Archives & temp files
+*.zip
+*.tar.gz
+*.rar
+~$*
+*.log
+
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Evaluation/training scratch outputs
+runs/
+
+# Draft papers, presentations, PDFs & report assets
+*.docx
+*.pptx
+*.pdf
+report_diagrams/
+base_paper_extracted_text.txt
+doc_dump.txt
+rrst_dump.txt
+paragraph_indices.txt
+HybridEMDETR/paper_extracted_text.txt
+HybridEMDETR/extract_paper.py
+build_chapter5_v2.py
+build_journal_ready_docx.py
+build_rrst_journal_paper.py
+build_verified_paper.py
+create_docx_report.py
+generate_enhanced_diagrams.py
+generate_final_journal_paper.py
+
+# Duplicate/older model copy
+2050rtx models/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

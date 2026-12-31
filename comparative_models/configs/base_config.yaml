@@ -1,0 +1,37 @@
+# ============================================================
+# Shared configuration for all comparative models
+# Match TABLE II in the paper: RTX 5070 Ti, 640x640, AdamW, 200 epochs
+# ============================================================
+
+experiment:
+  name: "comparative_analysis"
+  device: "cuda"
+
+data:
+  coco_root: "d:/IIGDataset(old)/IIGDataset/coco"
+  train_ann: "d:/IIGDataset(old)/IIGDataset/coco/annotations/all_train.json"
+  test_ann: "d:/IIGDataset(old)/IIGDataset/coco/annotations/all_test.json"
+  yolo_root: "d:/IIGDataset(old)/IIGDataset/yolo"
+  num_classes: 1          # single class: gas leak (smoke)
+  class_names: ["smoke"]
+
+input:
+  img_size: 640           # paper TABLE II: 640x640
+  orig_h: 240
+  orig_w: 320
+
+train:
+  epochs: 200             # paper TABLE II
+  batch_size: 4           # paper TABLE II (safe for 16GB VRAM)
+  num_workers: 4
+  lr: 1.0e-4              # main lr
+  lr_backbone: 1.0e-5     # backbone lr (lower for pretrained)
+  weight_decay: 1.0e-4
+  optimizer: "adamw"      # paper TABLE II
+  warmup_epochs: 5
+  eval_interval: 10       # evaluate every N epochs
+  grad_clip: 0.1
+
+output:
+  results_dir: "d:/IIGDataset(old)/comparative_models/results"
+  checkpoint_dir: "d:/IIGDataset(old)/comparative_models/checkpoints"
